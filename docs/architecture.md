@@ -79,61 +79,68 @@ flowchart TB
 ## Main Modules
 
 ```mermaid
-mindmap
-  root((Healthcare))
-    Authentication and Users
-      AuthenticationController
-      UserController
-      HMSUsers
-      Roles
-      UserRoleDetails
-      BCrypt passwords
-      JWT tokens
-    Patient OPD
-      PatientController
-      Patients
-      Visits
-      Appointments
-      Symptoms
-      Vitals
-      Allergies
-      Diagnosis
-      Prescriptions
-      Plans
-      Investigations
-    Billing
-      BillingController
-      Billing
-      Patient billing DTOs
-    Masters
-      MastersController
-      Countries
-      States
-      Cities
-      Departments
-      Designations
-      Services
-      Tests
-      Shifts
-    Infrastructure
-      InfrastructureController
-      Building
-      Floor
-      Room
-      Bed
-    Organization Config
-      ConfigurationController
-      Trust
-      Franchise
-      Branch
-      Specialization
-      Excel import export
-    Employees
-      EmployeeController
-      Employees
-      EmployeeType
-      DoctorScheduling
-      DepartmentScheduling
+flowchart TB
+    Root((Healthcare))
+
+    Root --> Auth[Authentication and Users]
+    Auth --> AuthenticationController
+    Auth --> UserController
+    Auth --> HMSUsers
+    Auth --> Roles
+    Auth --> UserRoleDetails
+    Auth --> BCrypt[BCrypt passwords]
+    Auth --> JWT[JWT tokens]
+
+    Root --> PatientOPD[Patient OPD]
+    PatientOPD --> PatientController
+    PatientOPD --> Patients
+    PatientOPD --> Visits
+    PatientOPD --> Appointments
+    PatientOPD --> Symptoms
+    PatientOPD --> Vitals
+    PatientOPD --> Allergies
+    PatientOPD --> Diagnosis
+    PatientOPD --> Prescriptions
+    PatientOPD --> Plans
+    PatientOPD --> Investigations
+
+    Root --> BillingModule[Billing]
+    BillingModule --> BillingController
+    BillingModule --> Billing
+    BillingModule --> BillingDtos[Patient billing DTOs]
+
+    Root --> Masters[Masters]
+    Masters --> MastersController
+    Masters --> Countries
+    Masters --> States
+    Masters --> Cities
+    Masters --> Departments
+    Masters --> Designations
+    Masters --> Services
+    Masters --> Tests
+    Masters --> Shifts
+
+    Root --> Infrastructure[Infrastructure]
+    Infrastructure --> InfrastructureController
+    Infrastructure --> Building
+    Infrastructure --> Floor
+    Infrastructure --> Room
+    Infrastructure --> Bed
+
+    Root --> OrgConfig[Organization Config]
+    OrgConfig --> ConfigurationController
+    OrgConfig --> Trust
+    OrgConfig --> Franchise
+    OrgConfig --> Branch
+    OrgConfig --> Specialization
+    OrgConfig --> Excel[Excel import export]
+
+    Root --> EmployeesModule[Employees]
+    EmployeesModule --> EmployeeController
+    EmployeesModule --> Employees
+    EmployeesModule --> EmployeeType
+    EmployeesModule --> DoctorScheduling
+    EmployeesModule --> DepartmentScheduling
 ```
 
 ## Deployment View
@@ -225,7 +232,10 @@ classDiagram
 
     class IGenericRepository {
         <<interface>>
-        JpaRepository methods
+        +findAll()
+        +findById(id)
+        +save(entity)
+        +delete(entity)
     }
 
     class PatientsService {
@@ -361,4 +371,3 @@ flowchart LR
 - Most delete operations are soft deletes by setting `status=false`.
 - Some entities expose JPA entities directly from controllers. DTOs are already present and could be used more consistently to reduce accidental lazy-loading or serialization issues.
 - Credentials and JWT secret should be externalized before production deployment.
-
