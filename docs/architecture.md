@@ -354,14 +354,14 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    Controllers --> ExceptionHandling[Generic exception handling]
-    Controllers --> Logging[LoggingInterceptor / Log4j2 patterns]
-    Controllers --> Validation[Manual request mapping and DTO conversion]
-    Services --> Transactions[@Transactional services]
-    JPA --> LazyLoading[OpenEntityManagerInViewFilter]
-    Config --> CORS[Wildcard CORS configuration]
-    Config --> Swagger[Swagger UI configuration]
-    Utilities --> Excel[Excel template import/export utilities]
+    Controllers["Controllers"] --> ExceptionHandling["Generic exception handling"]
+    Controllers --> Logging["LoggingInterceptor and Log4j2 patterns"]
+    Controllers --> Validation["Manual request mapping and DTO conversion"]
+    Services["Services"] --> Transactions["Transactional services"]
+    JpaLayer["JPA"] --> LazyLoading["OpenEntityManagerInViewFilter"]
+    Config["Config"] --> Cors["Wildcard CORS configuration"]
+    Config --> Swagger["Swagger UI configuration"]
+    Utilities["Utilities"] --> Excel["Excel template import/export utilities"]
 ```
 
 ## Architecture Observations
