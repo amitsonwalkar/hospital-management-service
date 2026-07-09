@@ -121,8 +121,8 @@ Important defaults from `application.properties`:
 | `spring.mvc.view.suffix` | `.jsp` | JSP view extension |
 | `db.url` | `jdbc:mysql://127.0.0.1:3306/medical` | MySQL connection URL |
 | `hibernate.hbm2ddl.auto` | `update` | Hibernate schema update mode |
-| `jwt.secret` | `medical` | JWT signing secret |
-| `jwt.auth.cookie.name` | `AUTH-TOKEN` | Authentication cookie name |
+| `jwt.secret` | `*****` | JWT signing secret |
+| `jwt.auth.cookie.name` | `****` | Authentication cookie name |
 
 For production deployments, move credentials and secrets out of `application.properties` and provide them through environment-specific configuration.
 
